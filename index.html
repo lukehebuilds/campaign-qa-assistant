@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign QA Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero card">
+        <p class="eyebrow">Campaign QA Assistant</p>
+        <h1>Launch better B2B campaigns with fast quality checks.</h1>
+        <p class="subtitle">
+          Paste your campaign copy, choose a content type, and get instant QA feedback before launch.
+        </p>
+      </section>
+
+      <section class="app card" aria-label="Campaign analysis tool">
+        <label for="campaignCopy" class="label">Campaign copy</label>
+        <textarea
+          id="campaignCopy"
+          placeholder="Paste your campaign copy here..."
+          rows="9"
+          aria-describedby="copyHint"
+        ></textarea>
+        <p id="copyHint" class="hint">Tip: Include headline, CTA, and one proof point for better feedback quality.</p>
+
+        <div class="controls">
+          <div class="field">
+            <label for="contentType" class="label">Content type</label>
+            <select id="contentType">
+              <option value="EDM">EDM</option>
+              <option value="Landing page">Landing page</option>
+              <option value="WeChat article">WeChat article</option>
+              <option value="LinkedIn post">LinkedIn post</option>
+            </select>
+          </div>
+
+          <button id="analyzeBtn" type="button">Analyze campaign</button>
+        </div>
+        <p id="validationMessage" class="validation hidden" role="alert"></p>
+      </section>
+
+      <section id="report" class="report card hidden" aria-live="polite">
+        <div class="report-header">
+          <h2>Mock QA report</h2>
+          <span class="pill">MVP Preview</span>
+        </div>
+        <p id="reportMeta" class="report-meta"></p>
+
+        <div class="score">
+          <span class="score-label">Overall score</span>
+          <strong id="overallScore">--/100</strong>
+        </div>
+
+        <ul class="feedback-list">
+          <li><strong>CTA clarity:</strong> <span id="ctaFeedback"></span></li>
+          <li><strong>Headline/subject line:</strong> <span id="headlineFeedback"></span></li>
+          <li><strong>Audience fit:</strong> <span id="audienceFeedback"></span></li>
+          <li><strong>Proof points:</strong> <span id="proofFeedback"></span></li>
+          <li><strong>Localization:</strong> <span id="localizationFeedback"></span></li>
+          <li><strong>Conversion suggestions:</strong> <span id="conversionFeedback"></span></li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
